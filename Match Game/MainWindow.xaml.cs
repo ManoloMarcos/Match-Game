@@ -23,7 +23,6 @@ namespace Match_Game
         public MainWindow()
         {
             InitializeComponent();
-
             SetUpGame();
         }
 
@@ -59,11 +58,42 @@ namespace Match_Game
                 /*  Obs:    Foreach executa em ordem crescente (0 à 1,2,3,4...) de acordo com a quantidade de Elementos que ele encontrar.  
                             Se essas instruções executarem pela primeira vez, está determinando o Emoji para o primeiro textBlock. 
                             
-                            animalEmoji.RemoveAt(index);   :    Sem isso, um valor sem uso continuará existindo na memória. Então temos que excluir.   
+                            animalEmoji.RemoveAt(index);   :    Sem isso, um valor sem uso continuará existindo na memória. Então temos que excluir  
                  */
 
             }
 
+        }
+
+        TextBlock lastTextBlockClicked;
+        bool findingMatch = false;
+
+        private void TextBlock_MouseDown(object sender, MouseButtonEventArgs e)
+        {
+
+            // 'as' para dizer ao C# que 'sender' é um objeto conhecido, esse objeto será identificado e alocado dentro da var 'textBlock' e 
+            TextBlock textBlock = sender as TextBlock;
+            
+            // PRIMEIRA INTERAÇÃO: Se não houver nenhuma combinação. 
+            if (findingMatch == false)
+            {
+                textBlock.Visibility = Visibility.Hidden;
+                // Salvamos o objeto 'textBlock' do primeiro clique. Por ex. '🐀'e Todas suas propriedades.
+                lastTextBlockClicked = textBlock;
+                // Variável de controle
+                findingMatch = true; 
+            }
+            // SEGUNDA INTERAÇÃO: Comparamos se propriedade text é o mesmo do objeto anteriormente clicado (lastTextBlockClicked).  
+            else if (textBlock.Text == lastTextBlockClicked.Text)
+            {
+                textBlock.Visibility = Visibility.Hidden;
+                findingMatch = false; 
+            }
+            else
+            {
+                lastTextBlockClicked.Visibility = Visibility.Visible;
+                findingMatch = false;
+            }
         }
     }
 }
